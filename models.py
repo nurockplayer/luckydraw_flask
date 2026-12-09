@@ -16,7 +16,8 @@ class Restaurant(db.Model):
     update_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow,
                           onupdate=datetime.utcnow)
 
-    histories = db.relationship('History', back_populates='restaurant', cascade='all,delete')
+    histories = db.relationship('History', back_populates='restaurant',
+                                cascade='all, delete-orphan')
 
 
 class History(db.Model):
@@ -24,11 +25,9 @@ class History(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
 
-    create_at = db.Column(db.DateTime, nullable=False,
-                          default=datetime.utcnow())
-    update_at = db.Column(db.DateTime, nullable=False,
-                          default=datetime.utcnow,
+    create_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    update_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow,
                           onupdate=datetime.utcnow)
 
-    restaurant_id = db.Column(db.ForeignKey(Restaurant.id))
-    restaurant = db.relationship('Restaurant', back_populates='histories', cascade='all,delete', uselist=False)
+    restaurant_id = db.Column(db.Integer, db.ForeignKey('restaurant.id'))
+    restaurant = db.relationship('Restaurant', back_populates='histories')

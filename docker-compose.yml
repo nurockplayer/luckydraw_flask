@@ -1,23 +1,33 @@
-version: "3"
-
 services:
   mariadb:
-    image: mariadb
-    restart: always
+    image: mariadb:11.4
+    restart: unless-stopped
     environment:
-      MYSQL_ALLOW_EMPTY_PASSWORD: 1
-    ports:
-      - "3306:3306"
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Set MARIADB_ROOT_PASSWORD in .env}
+      MARIADB_DATABASE: luckydraw
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   web:
     build: .
-    restart: always
-    command: tail -f /dev/null
+    restart: unless-stopped
+    working_dir: /root/web
+    command: flask run --host 0.0.0.0
     volumes:
       - .:/root/web
     environment:
-      - LC_ALL=C.UTF-8
-      - FLASK_ENV=development
+      FLASK_APP: app:app
+      FLASK_DEBUG: "1"
     ports:
-      - "5000:5000"
-    links:
-      - mariadb
+      - "127.0.0.1:5000:5000"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+volumes:
+  mariadb_data:

@@ -3,15 +3,17 @@ name = "pypi"
 url = "https://pypi.org/simple"
 verify_ssl = true
 
+[packages]
+flask = "==3.1.3"
+flask-sqlalchemy = "==3.1.1"
+flask-migrate = "==4.1.0"
+sqlalchemy = ">=2.0,<2.1"
+pymysql = "==1.2.4"
+
 [dev-packages]
+pytest = ">=8,<10"
+pytest-flask = "==1.3.0"
 autopep8 = "*"
 
-[packages]
-flask = "*"
-flask-sqlalchemy = "*"
-flask-shell-ipython = "*"
-flask-migrate = "*"
-pymysql = "*"
-
 [requires]
-python_version = "3.6"
+python_version = "3.13"
