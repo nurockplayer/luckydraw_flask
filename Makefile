@@ -1,13 +1,13 @@
+.PHONY: build test test-cov migrate
+
 build:
-	pip3 install -r requirements.txt
-	-mysqladmin -f -h mariadb -u root drop luckydraw
-	mysql -u root -h mariadb -e "CREATE DATABASE luckydraw CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+	python -m pip install -r requirements.txt
+
+migrate:
 	flask db upgrade
 
 test:
-	pytest -s
+	python -m pytest -q
 
 test-cov:
-	pytest --cov=. --ignore=venv --cov-report=html
-
-.PHONY: build test test-cov
+	python -m pytest --cov=. --cov-report=html
